@@ -1,5 +1,5 @@
 void setFace(byte set_active_preset) {
-  const vector<byte> preset = all_preset[set_active_preset];
+  const std::vector<byte> preset = all_preset[set_active_preset];
   const byte preset_size = all_preset[set_active_preset].size();
   
   pixels.clear();

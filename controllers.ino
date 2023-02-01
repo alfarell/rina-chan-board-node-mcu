@@ -3,6 +3,8 @@ void operateSwitch() {
     while (digitalRead(SWITCH_1) == HIGH) {
       
     }
+
+    Serial.println("switch 1");
     
     changeMode((active_mode + 1) % 2);
   }
@@ -10,6 +12,8 @@ void operateSwitch() {
     while (digitalRead(SWITCH_2) == HIGH) {
       
     }
+
+    Serial.println("switch 2");
     
     if (active_preset > 0) {
       changeFace(active_preset - 1);
@@ -21,13 +25,17 @@ void operateSwitch() {
     while (digitalRead(SWITCH_3) == HIGH) {
       
     }
+
+    Serial.println("switch 3");
     
     changeFace((active_preset + 1) % all_preset.size());
   }
   if (digitalRead(SWITCH_4) == HIGH) {
     while (digitalRead(SWITCH_4) == HIGH) {
-      
+
     }
+
+    Serial.println("switch 4");
     
     changeBrightness((brightness + 20) % 100);
   }
