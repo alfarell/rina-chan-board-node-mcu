@@ -1,35 +1,49 @@
-void setFace(byte set_active_preset) {
-  const std::vector<byte> preset = all_preset[set_active_preset];
-  const byte preset_size = all_preset[set_active_preset].size();
-  
+void setFace() {
   pixels.clear();
-  
-  for(byte i=0; i<preset_size; i++) {
-    pixels.setPixelColor(preset[i], pixels.Color(255, 20, 147));
+
+  // std::vector<presetdata>::const_iterator find_preset = std::find_if(
+  //   preset_list.begin(),
+  //   preset_list.end(),
+  //   [](const presetdata &preset) -> bool {
+  //     return preset.name == "eyes";
+  //   });
+  // Serial.print(prev_active_preset);
+  // Serial.print(" : ");
+  // Serial.println(active_preset);
+
+  for (const byte &i : eyes_preset[active_preset].data) {
+    pixels.setPixelColor(i, pixels.Color(255, 20, 147));
   }
-  
+
+  prev_active_preset = active_preset;
+
   pixels.show();
 }
 
-void changeMode(byte input_mode) {
+void changeMode(const byte &input_mode) {
   active_mode = input_mode;
 
-  if (active_mode == 0) {
-    pixels.setPixelColor(0, pixels.Color(0, 255, 0));
-  } else if (active_mode == 1) {
+  if (input_mode == 0) {
     pixels.setPixelColor(0, pixels.Color(255, 0, 0));
+  } else if (input_mode == 1) {
+    pixels.setPixelColor(0, pixels.Color(0, 255, 0));
+  } else if (input_mode == 2) {
+    pixels.setPixelColor(0, pixels.Color(255, 255, 0));
+  } else if (input_mode == 3) {
+    pixels.setPixelColor(0, pixels.Color(0, 0, 255));
   }
-  
+
   pixels.show();
-  delay(1000);
+  delay(800);
 
   pixels.setPixelColor(0, pixels.Color(0, 0, 0));
   pixels.show();
 }
 
-void changeBrightness(byte input_brightness) {
+void changeBrightness(const byte &input_brightness) {
   brightness = input_brightness;
-  pixels.setBrightness(brightness);
+  pixels.setBrightness(input_brightness);
+  pixels.show();
 }
 
 void changeFace(byte face_num) {
@@ -39,31 +53,31 @@ void changeFace(byte face_num) {
     for (byte i = 0; i < 3; i++) {
       pixels.setPixelColor(0, pixels.Color(255, 0, 0));
       pixels.show();
-      delay(100);
-      
+      delay(50);
+
       pixels.setPixelColor(0, pixels.Color(0, 0, 0));
       pixels.show();
-      delay(100);
+      delay(50);
     }
   }
 }
 
 
 void setWinkFace() {
-  if (currentTime >= 0) {
-    active_preset = 66;
-    delay(5);
-  }
-  if (currentTime >= 2) {
-    active_preset = 29;
-    delay(5);
-  }
-  if (currentTime >= 3) {
-    currentTime = 0;
-    delay(5);
+  unsigned long currentMillis = millis();
+
+  if (active_preset != 0) {
+    active_preset = 0;
+  } else {
+    // active_preset = 0;
+    if (currentMillis - previousMillis >= (interval + 200)) {
+      previousMillis = currentMillis;
+      active_preset = 0;
+    } else if (currentMillis - previousMillis >= interval) {
+      // previousMillis = currentMillis;
+      active_preset = 59;
+    }
   }
 
-  currentTime++;
-  delay(5);
-  setFace(active_preset);
+  setFace();
 }
