@@ -10,7 +10,8 @@ void operateSwitch() {
     }
 
     if (active_mode == 0) {
-      active_preset = (active_preset > 0) ? (active_preset - 1) : (eyes_preset.size() - 1);
+      // active_preset = (active_preset > 0) ? (active_preset - 1) : (eyes_preset.size() - 1);
+      active_preset.at(EYES_KEY) = (active_preset.at(EYES_KEY) > 0) ? (active_preset.at(EYES_KEY) - 1) : (eyes_preset.size() - 1);
       // if (active_preset > 0) {
       //   changeFace(active_preset - 1);
       // } else {
@@ -28,7 +29,8 @@ void operateSwitch() {
 
     // changeFace((active_preset + 1) % eyes_preset.size());
     if (active_mode == 0) {
-      active_preset = (active_preset + 1) % eyes_preset.size();
+      // active_preset = (active_preset + 1) % eyes_preset.size();
+      active_preset.at(EYES_KEY) = (active_preset.at(EYES_KEY) + 1) % eyes_preset.size();
     } else if (active_mode == 2) {
       if (brightness < 100) {
         changeBrightness(brightness + 10);
@@ -51,8 +53,6 @@ void operateFaceMode() {
   if (active_mode == 1) {
     setWinkFace();
   } else {
-    if (prev_active_preset != active_preset) {
-      setFace();
-    }
+    setFace();
   }
 }

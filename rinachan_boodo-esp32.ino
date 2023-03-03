@@ -1,6 +1,7 @@
 #include <Adafruit_NeoPixel.h>
 #include <vector>
-#include "faces.h"
+#include <map>
+#include "face_template.h"
 
 #include <BLEDevice.h>
 #include <BLEUtils.h>
@@ -19,10 +20,20 @@
 // LED initial data
 Adafruit_NeoPixel pixels(NUM_LEDS, LED_PIN, NEO_GRB + NEO_KHZ800);
 //main settings
+std::map<const std::string, byte> active_preset = {
+  { EYES_KEY, 0 },
+  { BLUSH_KEY, 0 },
+  { MOUTH_KEY, 0 },
+};
+// std::map<const std::string, byte> prev_active_preset = {
+//   { EYES_KEY, -1 },
+//   { BLUSH_KEY, -1 },
+//   { MOUTH_KEY, -1 },
+// };
 byte brightness = 20;
 byte active_mode = 0;
-byte active_preset = 0;
-byte prev_active_preset;
+// byte active_preset = 0;
+// byte prev_active_preset;
 //wink mode settings
 int interval = 3500;
 byte currentTime = 0;
@@ -60,14 +71,14 @@ void loop() {
     pixels.setPixelColor(69, pixels.Color(0, 0, 255));
     pixels.show();
 
-    if (prev_active_preset != active_preset) {
-      customCharacteristic->setValue((uint8_t *)&active_preset, 1);
-      customCharacteristic->notify();
+    // if (prev_active_preset != active_preset) {
+    //   customCharacteristic->setValue((uint8_t *)&active_preset, 1);
+    //   customCharacteristic->notify();
 
-      Serial.println("update data");
+    //   Serial.println("update data");
 
-      prev_active_preset = active_preset;
-    }
+    //   prev_active_preset = active_preset;
+    // }
   } else {
     pixels.setPixelColor(69, pixels.Color(0, 0, 0));
     pixels.show();

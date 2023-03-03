@@ -1,15 +1,19 @@
+#define EYES_KEY "eyes"
+#define BLUSH_KEY "blush"
+#define MOUTH_KEY "mouth"
+
 struct facedata {
-  const std::string name;
-  const std::vector<byte> data;
+  const std::string &name;
+  const std::vector<byte> &data;
   const bool with_blush;
 };
 
-struct presetdata {
-  const std::string name;
-  const std::vector<facedata> &data;
-};
+// struct facetemplate {
+//   const std::string &name;
+//   const std::vector<facedata> &data;
+// };
 
-const std::vector<facedata> eyes_preset = {
+const std::vector<facedata> &eyes_preset = {
   { "normal",
     { 86, 85, 90, 97, 98, 89, 101, 102, 122, 121, 125, 126, 134, 133, 137, 138 },
     true },
@@ -42,14 +46,14 @@ const std::vector<facedata> eyes_preset = {
     false },
 };
 
-const std::vector<facedata> blush_preset = {
+const std::vector<facedata> &blush_preset = {
   { "blush-small", { 53, 51, 66, 68 } },
   { "blush-mirror", { 72, 68, 74, 66, 149, 53, 151, 51 } },
   { "blush-parallel-left", { 72, 68, 74, 66, 150, 54, 152, 52 } },
   { "blush-parallel-right", { 149, 53, 151, 51, 73, 65, 71, 67 } },
 };
 
-const std::vector<facedata> mouth_preset = {
+const std::vector<facedata> &mouth_preset = {
   { "a", { 41, 38, 21, 17, 3, 42, 43, 44, 45, 46, 47, 48, 4, 5, 6, 12, 28, 31 } },
   { "i", { 39, 20, 18, 17, 16, 15, 14, 13, 12, 11, 29, 30, 38, 37, 36, 34, 35, 33, 32, 31 } },
   { "u", { 15, 14, 23, 26, 33, 36, 44, 45 } },
@@ -65,17 +69,24 @@ const std::vector<facedata> mouth_preset = {
   { "scream", { 40, 39, 19, 20, 1, 2, 3, 15, 14, 6, 7, 8, 10, 29, 30, 49, 56, 57, 58, 45, 44, 61, 62, 63 } },
 };
 
-const std::vector<presetdata> preset_list = {
+const std::map<const std::string, const std::vector<facedata> &> &face_template = {
   {
-    "eyes",
+    EYES_KEY,
     eyes_preset,
   },
   {
-    "blush",
+    BLUSH_KEY,
     blush_preset,
   },
   {
-    "mouth",
+    MOUTH_KEY,
     mouth_preset,
   },
 };
+
+  // std::vector<presetdata>::const_iterator find_preset = std::find_if(
+  //   preset_list.begin(),
+  //   preset_list.end(),
+  //   [](const presetdata &preset) -> bool {
+  //     return preset.name == "eyes";
+  //   });
