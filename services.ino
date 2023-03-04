@@ -1,17 +1,30 @@
 void setFace() {
+  pixels.clear();
 
+  // set active eyes
   // if (active_preset.at(EYES_KEY) != prev_active_preset.at(EYES_KEY)) {
-    pixels.clear();
-    Serial.print(active_preset.at(EYES_KEY));
-    Serial.print(" : ");
-    // Serial.println(prev_active_preset.at(EYES_KEY));
-    for (const byte &i : eyes_preset[active_preset.at(EYES_KEY)].data) {
+  for (const byte &i : face_template.at(EYES_KEY)[active_preset.at(EYES_KEY)].data) {
+    pixels.setPixelColor(i, pixels.Color(255, 20, 147));
+  }
+  // }
+
+  // set active blush
+  // if (face_template.at(EYES_KEY)[active_preset.at(EYES_KEY)].with_blush) {
+  if (active_preset.at(BLUSH_KEY) != prev_active_preset.at(BLUSH_KEY)) {
+    for (const byte &i : face_template.at(BLUSH_KEY)[active_preset.at(BLUSH_KEY)].data) {
       pixels.setPixelColor(i, pixels.Color(255, 20, 147));
     }
-
-    // prev_active_preset.at(EYES_KEY) = active_preset.at(EYES_KEY);
-    pixels.show();
+  }
   // }
+
+  // set active mouth
+  // if (active_preset.at(MOUTH_KEY) != prev_active_preset.at(MOUTH_KEY)) {
+  for (const byte &i : face_template.at(MOUTH_KEY)[active_preset.at(MOUTH_KEY)].data) {
+    pixels.setPixelColor(i, pixels.Color(255, 20, 147));
+  }
+  // }
+
+  pixels.show();
 }
 
 void changeMode(const byte &input_mode) {
@@ -43,6 +56,7 @@ void changeBrightness(const byte &input_brightness) {
 void changeFace(const byte &face_num) {
   if (active_mode == 0) {
     active_preset.at(EYES_KEY) = face_num;
+    // active_preset = face_num;
   } else {
     for (byte i = 0; i < 3; i++) {
       pixels.setPixelColor(0, pixels.Color(255, 0, 0));
@@ -60,16 +74,19 @@ void changeFace(const byte &face_num) {
 void setWinkFace() {
   unsigned long currentMillis = millis();
 
-  if (active_preset.at(EYES_KEY) != 0) {
-    active_preset.at(EYES_KEY) = 0;
+  if (active_preset.at(BLUSH_KEY) != 1) active_preset.at(BLUSH_KEY) = 1;
+  if (active_preset.at(MOUTH_KEY) != 6) active_preset.at(MOUTH_KEY) = 6;
+
+  if (active_preset.at(EYES_KEY) != 1) {
+    active_preset.at(EYES_KEY) = 1;
   } else {
     // active_preset = 0;
     if (currentMillis - previousMillis >= (interval + 200)) {
       previousMillis = currentMillis;
-      active_preset.at(EYES_KEY) = 0;
+      active_preset.at(EYES_KEY) = 1;
     } else if (currentMillis - previousMillis >= interval) {
       // previousMillis = currentMillis;
-      active_preset.at(EYES_KEY) = 59;
+      active_preset.at(EYES_KEY) = 2;
     }
   }
 

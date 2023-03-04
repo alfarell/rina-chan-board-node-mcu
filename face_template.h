@@ -4,14 +4,9 @@
 
 struct facedata {
   const std::string &name;
-  const std::vector<byte> &data;
+  const std::vector<byte> data;
   const bool with_blush;
 };
-
-// struct facetemplate {
-//   const std::string &name;
-//   const std::vector<facedata> &data;
-// };
 
 const std::vector<facedata> &eyes_preset = {
   { "normal",
@@ -47,10 +42,11 @@ const std::vector<facedata> &eyes_preset = {
 };
 
 const std::vector<facedata> &blush_preset = {
-  { "blush-small", { 53, 51, 66, 68 } },
-  { "blush-mirror", { 72, 68, 74, 66, 149, 53, 151, 51 } },
-  { "blush-parallel-left", { 72, 68, 74, 66, 150, 54, 152, 52 } },
-  { "blush-parallel-right", { 149, 53, 151, 51, 73, 65, 71, 67 } },
+  { "none", {}, false },
+  { "blush-small", { 53, 51, 66, 68 }, true },
+  { "blush-mirror", { 72, 68, 74, 66, 149, 53, 151, 51 }, true },
+  { "blush-parallel-left", { 72, 68, 74, 66, 150, 54, 152, 52 }, true },
+  { "blush-parallel-right", { 149, 53, 151, 51, 73, 65, 71, 67 }, true },
 };
 
 const std::vector<facedata> &mouth_preset = {
@@ -83,10 +79,3 @@ const std::map<const std::string, const std::vector<facedata> &> &face_template 
     mouth_preset,
   },
 };
-
-  // std::vector<presetdata>::const_iterator find_preset = std::find_if(
-  //   preset_list.begin(),
-  //   preset_list.end(),
-  //   [](const presetdata &preset) -> bool {
-  //     return preset.name == "eyes";
-  //   });
