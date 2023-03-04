@@ -10,6 +10,7 @@
 // BLEServer *pServer;
 // BLECharacteristic *customCharacteristic;
 
-bool bleConnected = false;
+// bool bleActivated = false;
+// bool bleConnected = false;
 
 #endif

@@ -9,19 +9,30 @@ void setFace() {
   // }
 
   // set active blush
-  // if (face_template.at(EYES_KEY)[active_preset.at(EYES_KEY)].with_blush) {
-  if (active_preset.at(BLUSH_KEY) != prev_active_preset.at(BLUSH_KEY)) {
+  if (face_template.at(EYES_KEY)[active_preset.at(EYES_KEY)].with_blush) {
+    // if (active_preset.at(BLUSH_KEY) != prev_active_preset.at(BLUSH_KEY)) {
     for (const byte &i : face_template.at(BLUSH_KEY)[active_preset.at(BLUSH_KEY)].data) {
       pixels.setPixelColor(i, pixels.Color(255, 20, 147));
     }
+    // }
+  } else {
+    active_preset.at(BLUSH_KEY) = 0;
+    prev_active_preset.at(BLUSH_KEY) = -1;
   }
-  // }
 
   // set active mouth
   // if (active_preset.at(MOUTH_KEY) != prev_active_preset.at(MOUTH_KEY)) {
   for (const byte &i : face_template.at(MOUTH_KEY)[active_preset.at(MOUTH_KEY)].data) {
     pixels.setPixelColor(i, pixels.Color(255, 20, 147));
   }
+  // }
+
+  // if (active_mode == 3) {
+  //   pixels.setPixelColor(0, pixels.Color(0, 0, 255));
+
+  //   if (bleActivated) {
+  //     pixels.setPixelColor(105, pixels.Color(0, 0, 255));
+  //   }
   // }
 
   pixels.show();
@@ -76,7 +87,6 @@ void setWinkFace() {
 
   if (active_preset.at(BLUSH_KEY) != 1) active_preset.at(BLUSH_KEY) = 1;
   if (active_preset.at(MOUTH_KEY) != 6) active_preset.at(MOUTH_KEY) = 6;
-
   if (active_preset.at(EYES_KEY) != 1) {
     active_preset.at(EYES_KEY) = 1;
   } else {

@@ -38,7 +38,7 @@ void operateSwitch() {
 }
 
 void operateFaceMode() {
-  if (active_mode == 1) {
+  if (animation_active) {
     setWinkFace();
   } else {
     setFace();
