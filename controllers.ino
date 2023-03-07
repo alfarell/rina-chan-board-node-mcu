@@ -3,13 +3,12 @@ void operateSwitch() {
     while (digitalRead(SWITCH_1) == HIGH) {
     }
 
-    changeMode((active_mode + 1) % mode_list.size());
+    changeMode();
   }
   if (digitalRead(SWITCH_2) == HIGH) {
     while (digitalRead(SWITCH_2) == HIGH) {
     }
 
-    // mode_list[active_mode].actions.at(SWITCH_2).action();
     try {
       mode_list[active_mode].actions.at(SWITCH_2).action();
     } catch (std::exception &e) {
@@ -19,7 +18,6 @@ void operateSwitch() {
     while (digitalRead(SWITCH_3) == HIGH) {
     }
 
-    // mode_list[active_mode].actions.at(SWITCH_3).action();
     try {
       mode_list[active_mode].actions.at(SWITCH_3).action();
     } catch (std::exception &e) {

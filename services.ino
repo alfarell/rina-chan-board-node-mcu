@@ -34,28 +34,32 @@ void setFace() {
   //     pixels.setPixelColor(105, pixels.Color(0, 0, 255));
   //   }
   // }
+  if (prev_active_mode != active_mode) {
+    const modesettings &active_mode_setting = mode_list[active_mode];
+    const byte(&led_color)[3] = active_mode_setting.led_active_color;
+    const byte &position = active_mode_setting.led_active_position;
+    const bool &led_show_on_active = active_mode_setting.led_show_on_active;
+
+    if (led_show_on_active) {
+      pixels.setPixelColor(position, pixels.Color(led_color[0], led_color[1], led_color[2]));
+    } else {
+      showLedWithInterval(position, led_color, LED_ACTIVE_MODE_INTERVAL, onActiveModeCallback);
+    }
+  }
 
   pixels.show();
 }
 
-void changeMode(const byte &input_mode) {
-  active_mode = input_mode;
+void onActiveModeCallback() {
+  prev_active_mode = active_mode;
+}
 
-  if (input_mode == 0) {
-    pixels.setPixelColor(0, pixels.Color(255, 0, 0));
-  } else if (input_mode == 1) {
-    pixels.setPixelColor(0, pixels.Color(0, 255, 0));
-  } else if (input_mode == 2) {
-    pixels.setPixelColor(0, pixels.Color(255, 255, 0));
-  } else if (input_mode == 3) {
-    pixels.setPixelColor(0, pixels.Color(0, 0, 255));
-  }
+void changeMode() {
+  onActiveModeCallback();
+  resetInterval();
 
-  pixels.show();
-  delay(800);
-
-  pixels.setPixelColor(0, pixels.Color(0, 0, 0));
-  pixels.show();
+  prev_active_mode = active_mode;
+  active_mode = (active_mode + 1) % mode_list.size();
 }
 
 void changeBrightness(const byte &input_brightness) {
@@ -64,23 +68,37 @@ void changeBrightness(const byte &input_brightness) {
   pixels.show();
 }
 
-void changeFace(const byte &face_num) {
-  if (active_mode == 0) {
-    active_preset.at(EYES_KEY) = face_num;
-    // active_preset = face_num;
-  } else {
-    for (byte i = 0; i < 3; i++) {
-      pixels.setPixelColor(0, pixels.Color(255, 0, 0));
-      pixels.show();
-      delay(50);
+void changeFace(const char &change_action) {
+  byte &change_active_preset = active_preset.at(face_part_list[active_face_part]);
+  byte &change_prev_active_preset = prev_active_preset.at(face_part_list[active_face_part]);
+  const byte &face_size = face_template.at(face_part_list[active_face_part]).size();
 
-      pixels.setPixelColor(0, pixels.Color(0, 0, 0));
-      pixels.show();
-      delay(50);
-    }
+  change_prev_active_preset = change_active_preset;
+  if (change_action == 'p') {
+    change_active_preset = (change_active_preset > 0) ? (change_active_preset - 1) : (face_size - 1);
+  } else {
+    change_active_preset = (change_active_preset + 1) % face_size;
   }
 }
 
+void showLedWithInterval(const byte &index, const byte (&color)[3], const short int &duration, pfunc onReset) {
+  unsigned long currentMillis = millis();
+
+  if (previousMillis == 0) {
+    previousMillis = currentMillis;
+  }
+  if (currentMillis - previousMillis >= duration) {
+    resetInterval();
+    onReset();
+  } else {
+    // previousMillis = currentMillis;
+    pixels.setPixelColor(index, pixels.Color(color[0], color[1], color[2]));
+  }
+}
+
+void resetInterval() {
+  previousMillis = 0;
+}
 
 void setWinkFace() {
   unsigned long currentMillis = millis();

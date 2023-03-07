@@ -8,7 +8,7 @@
 #define SWITCH_4 19
 #define LED_PIN 4
 #define NUM_LEDS 154
-// #define TOTAL_MODE 4
+#define LED_ACTIVE_MODE_INTERVAL 800
 
 //main settings
 
@@ -21,13 +21,16 @@ struct actionlist {
 struct modesettings {
   const byte led_active_color[3];
   const byte led_active_position;
+  const bool led_show_on_active;
   const std::map<const byte, const actionlist> &actions;
 };
 
+void changeFace(const char &);
 void prevFace();
 void nextFace();
 void toggleAnimation();
 void changeFacePart();
+void changeBrightness(const byte &);
 void reduceBrightness();
 void increaseBrightness();
 // void startBLE();
@@ -51,13 +54,14 @@ const std::map<const byte, const actionlist> &brightness_mode_actions = {
 // };
 
 const std::vector<modesettings> &mode_list = {
-  { { 255, 0, 0 }, 0, face_mode_actions },
-  { { 0, 255, 0 }, 0, animation_mode_actions },
-  { { 255, 255, 0 }, 0, brightness_mode_actions },
-  // { { 0, 0, 255 }, 0, ble_mode_actions },
+  { { 255, 0, 0 }, 0, false, face_mode_actions },
+  { { 0, 255, 0 }, 0, false, animation_mode_actions },
+  { { 255, 255, 0 }, 0, true, brightness_mode_actions },
+  // { { 0, 0, 255 }, 0, true, ble_mode_actions },
 };
 
 byte active_mode = 0;
+byte prev_active_mode = -1;
 
 //active preset settings
 std::map<const std::string, byte> active_preset = {
@@ -73,8 +77,7 @@ std::map<const std::string, byte> prev_active_preset = {
 byte brightness = 20;
 std::string face_part_list[3] = { EYES_KEY, BLUSH_KEY, MOUTH_KEY };
 byte active_face_part = 0;
-// byte active_preset = 0;
-// byte prev_active_preset;
+
 
 //wink mode settings
 bool animation_active = false;
@@ -84,18 +87,10 @@ unsigned long previousMillis = 0;
 
 // mode button actions
 void prevFace() {
-  prev_active_preset.at(face_part_list[active_face_part]) = active_preset.at(face_part_list[active_face_part]);
-
-  active_preset.at(face_part_list[active_face_part]) =
-    (active_preset.at(face_part_list[active_face_part]) > 0)
-      ? (active_preset.at(face_part_list[active_face_part]) - 1)
-      : (face_template.at(face_part_list[active_face_part]).size() - 1);
+  changeFace('p');
 };
 void nextFace() {
-  prev_active_preset.at(face_part_list[active_face_part]) = active_preset.at(face_part_list[active_face_part]);
-
-  active_preset.at(face_part_list[active_face_part]) =
-    (active_preset.at(face_part_list[active_face_part]) + 1) % face_template.at(face_part_list[active_face_part]).size();
+  changeFace('n');
 };
 void changeFacePart() {
   active_face_part = (active_face_part + 1) % 3;
@@ -109,13 +104,12 @@ void toggleAnimation() {
 
     prev_active_preset.at(EYES_KEY) = -1;
     prev_active_preset.at(BLUSH_KEY) = -1;
-    prev_active_preset.at(MOUTH_KEY) = -1;    
+    prev_active_preset.at(MOUTH_KEY) = -1;
   }
 
   animation_active = !animation_active;
 };
 
-void changeBrightness(const byte &);
 void reduceBrightness() {
   if (brightness > 10) {
     changeBrightness(brightness - 10);
@@ -127,12 +121,12 @@ void increaseBrightness() {
   }
 };
 
-// void toggleBLE() {
-//   if (bleActivated) {
-//     stopBLE();
-//   } else {
-//     startBLE();
-//   }
-// };
+  // void toggleBLE() {
+  //   if (bleActivated) {
+  //     stopBLE();
+  //   } else {
+  //     startBLE();
+  //   }
+  // };
 
 #endif
